@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#08080a" />
+  <meta name="description" content="The Aurelia V12 by Veloce Automobili — a hand-built, naturally aspirated twelve-cylinder berlinetta. Explore it in interactive 3D." />
+  <script>document.documentElement.classList.add('js');</script>
+  <title>VELOCE — Aurelia V12</title>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080a'/%3E%3Cpath d='M14 22l18 22 18-22' fill='none' stroke='%23c9a96a' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preload" href="assets/fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/"
+      }
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</head>
+
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="#top" aria-label="Veloce — back to top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 22" fill="none"><path d="M2 3l14 16L30 3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span class="brand-word">VELOCE</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary">
+      <a href="#top">Aurelia</a>
+      <a href="#powertrain">Powertrain</a>
+      <a href="#design">Design</a>
+      <a href="#cabin">Interior</a>
+      <a href="#reserve">Reserve</a>
+    </nav>
+
+    <div class="header-end">
+      <span class="header-locale">MODENA · IT</span>
+      <a class="btn btn-line btn-small" href="#reserve">Reserve yours</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile navigation -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <nav aria-label="Mobile">
+      <a href="#top" data-nav-link><span>01</span>Aurelia</a>
+      <a href="#powertrain" data-nav-link><span>02</span>Powertrain</a>
+      <a href="#design" data-nav-link><span>03</span>Design</a>
+      <a href="#cabin" data-nav-link><span>04</span>Interior</a>
+      <a href="#reserve" data-nav-link><span>05</span>Reserve</a>
+    </nav>
+    <div class="mobile-nav-foot">
+      <span>Veloce Automobili S.p.A.</span>
+      <span>Modena, Italia</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- ============ HERO / 3D ============ -->
+    <section class="hero" id="hero">
+      <div class="hero-atmosphere" aria-hidden="true"></div>
+      <canvas id="scene" role="img" aria-label="Interactive 3D model of the Veloce Aurelia V12. Drag to rotate, scroll to zoom."></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow reveal" style="--delay:0ms">
+            <span class="eyebrow-line"></span>
+            Series 01 &nbsp;·&nbsp; Modena, Italia
+          </p>
+          <h1 class="hero-title reveal" style="--delay:80ms">
+            <span class="hero-title-name">Aurelia</span>
+            <span class="hero-title-sub"><em>V12</em> Berlinetta</span>
+          </h1>
+          <p class="hero-lede reveal" style="--delay:180ms">
+            A hand-built, naturally aspirated twelve-cylinder berlinetta.
+            819 horsepower, an 8,500 rpm redline, and a silhouette sculpted
+            entirely by the wind.
+          </p>
+          <div class="hero-actions reveal" style="--delay:260ms">
+            <a class="btn btn-solid" href="#reserve">
+              Reserve yours
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#design">Explore the design</a>
+          </div>
+          <dl class="hero-mini-specs reveal" style="--delay:340ms">
+            <div><dt>Output</dt><dd>819 <small>hp</small></dd></div>
+            <div><dt>0–100</dt><dd>2.9 <small>s</small></dd></div>
+            <div><dt>V-max</dt><dd>325 <small>km/h</small></dd></div>
+          </dl>
+        </div>
+
+        <div class="orbit-hint reveal" style="--delay:600ms" aria-hidden="true">
+          <span class="orbit-icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 12a8 8 0 1 0 2.34-5.66M4 4v4h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Drag to orbit &nbsp;·&nbsp; Scroll to zoom
+        </div>
+      </div>
+
+      <!-- Configurator bar -->
+      <div class="config-bar reveal" style="--delay:520ms" role="group" aria-label="Car configurator">
+        <div class="config-block config-paint">
+          <div class="config-label">
+            <span>Exterior</span>
+            <b id="paintName">Rosso Corsa</b>
+          </div>
+          <div class="swatches" id="swatches" role="radiogroup" aria-label="Exterior paint">
+            <button class="swatch is-active" style="--c:#8f0f16" data-color="#8f0f16" data-name="Rosso Corsa" data-code="01" role="radio" aria-checked="true" aria-label="Rosso Corsa"></button>
+            <button class="swatch" style="--c:#d8a922" data-color="#d8a922" data-name="Giallo Modena" data-code="02" role="radio" aria-checked="false" aria-label="Giallo Modena"></button>
+            <button class="swatch" style="--c:#e9e6dd" data-color="#e9e6dd" data-name="Bianco Avus" data-code="03" role="radio" aria-checked="false" aria-label="Bianco Avus"></button>
+            <button class="swatch" style="--c:#1c3d7c" data-color="#1c3d7c" data-name="Blu Tour de France" data-code="04" role="radio" aria-checked="false" aria-label="Blu Tour de France"></button>
+            <button class="swatch" style="--c:#191a1e" data-color="#191a1e" data-name="Nero Daytona" data-code="05" role="radio" aria-checked="false" aria-label="Nero Daytona"></button>
+          </div>
+          <span class="paint-code" id="paintCode">01 / 05</span>
+        </div>
+
+        <span class="config-divider" aria-hidden="true"></span>
+
+        <div class="config-block config-views">
+          <div class="config-label"><span>View</span></div>
+          <div class="view-buttons" role="group" aria-label="Camera view">
+            <button class="view-btn is-active" data-view="hero" aria-label="Front three-quarter view">Front</button>
+            <button class="view-btn" data-view="profile" aria-label="Side profile view">Profile</button>
+            <button class="view-btn" data-view="rear" aria-label="Rear three-quarter view">Rear</button>
+          </div>
+        </div>
+
+        <span class="config-divider" aria-hidden="true"></span>
+
+        <div class="config-block config-toggles">
+          <div class="config-label"><span>Showcase</span></div>
+          <div class="toggle-row">
+            <button class="chip-toggle" id="lightsToggle" aria-pressed="false">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 10h3M14 10h3M10 3v2M10 15v2M5 5l2 2M13 13l2 2M15 5l-2 2M7 13l-2 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="10" cy="10" r="2.4" stroke="currentColor" stroke-width="1.3"/></svg>
+              Headlights
+            </button>
+            <button class="chip-toggle is-on" id="spinToggle" aria-pressed="true">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M15.5 10a5.5 5.5 0 1 1-1.6-3.9M15 3v3.5h-3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Auto-rotate
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading overlay -->
+      <div class="loader" id="loader">
+        <div class="loader-inner">
+          <div class="loader-brand">VELOCE<span>·</span></div>
+          <div class="loader-car">
+            <svg viewBox="0 0 260 70" fill="none" aria-hidden="true">
+              <path d="M8 54c0-6 4-9 10-10l30-4c8-9 16-14 28-16l40-3c14 0 24 2 36 8l20 10 42 8c14 3 22 7 24 15" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="58" cy="54" r="12" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="202" cy="54" r="12" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+          </div>
+          <p class="loader-label">Preparing the Aurelia <span id="loadPct">0%</span></p>
+          <div class="loader-track"><span id="loadBar"></span></div>
+          <p class="loader-note">Calibrating studio lighting · Loading 3D model</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Aurelia V12</span><i>◆</i><span>819 HP</span><i>◆</i><span>Naturally aspirated</span><i>◆</i><span>Hand-built in Modena</span><i>◆</i><span>Limited to 99</span><i>◆</i>
+        <span>Aurelia V12</span><i>◆</i><span>819 HP</span><i>◆</i><span>Naturally aspirated</span><i>◆</i><span>Hand-built in Modena</span><i>◆</i><span>Limited to 99</span><i>◆</i>
+      </div>
+    </div>
+
+    <!-- ============ POWERTRAIN ============ -->
+    <section class="section powertrain" id="powertrain">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow reveal"><span class="eyebrow-line"></span>01 — Powertrain</p>
+          <h2 class="section-title reveal" style="--delay:80ms">Twelve cylinders.<br><em>Zero compromise.</em></h2>
+          <p class="section-intro reveal" style="--delay:160ms">
+            No turbos. No hybrid assistance. Just 6.5 litres of naturally
+            aspirated V12, breathing through a titanium exhaust and revving
+            to a 8,500 rpm crescendo.
+          </p>
+        </div>
+
+        <div class="stat-grid">
+          <article class="stat-card reveal" style="--delay:0ms">
+            <span class="stat-index">/01</span>
+            <p class="stat-value"><span class="count" data-count="819">0</span><span class="stat-unit">hp</span></p>
+            <h3>Maximum output</h3>
+            <p>Delivered at 8,500 rpm, with 80% available from just 2,500 rpm.</p>
+          </article>
+          <article class="stat-card reveal" style="--delay:80ms">
+            <span class="stat-index">/02</span>
+            <p class="stat-value"><span class="count" data-count="2.9" data-decimals="1">0</span><span class="stat-unit">s</span></p>
+            <h3>0–100 km/h</h3>
+            <p>Launch control, rear-wheel drive, and a mechanical limited-slip differential.</p>
+          </article>
+          <article class="stat-card reveal" style="--delay:160ms">
+            <span class="stat-index">/03</span>
+            <p class="stat-value"><span class="count" data-count="325">0</span><span class="stat-unit">km/h</span></p>
+            <h3>Top speed</h3>
+            <p>Stability at the limit, thanks to 380 kg of active downforce.</p>
+          </article>
+          <article class="stat-card reveal" style="--delay:240ms">
+            <span class="stat-index">/04</span>
+            <p class="stat-value"><span class="count" data-count="6500" data-format="1">0</span><span class="stat-unit">cc</span></p>
+            <h3>Displacement</h3>
+            <p>A 65° V12, dry-sump lubricated, and individually throttle-bodied.</p>
+          </article>
+        </div>
+
+        <p class="fine-print reveal">Figures are preliminary, shown for demonstration purposes.</p>
+      </div>
+    </section>
+
+    <!-- ============ DESIGN ============ -->
+    <section class="section design" id="design">
+      <div class="shell design-shell">
+        <div class="design-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-line"></span>02 — Design</p>
+          <h2 class="section-title reveal" style="--delay:80ms">Sculpted by<br><em>the wind.</em></h2>
+          <p class="section-intro reveal" style="--delay:160ms">
+            Every line has a job. The Aurelia's form was refined across
+            1,400 hours in the wind tunnel — a body that slices air rather
+            than pushing it aside.
+          </p>
+          <div class="design-note reveal" style="--delay:220ms">
+            <span class="design-note-num">0.29</span>
+            <p>Drag coefficient, without sacrificing a single degree of drama.</p>
+          </div>
+          <a class="text-link reveal" style="--delay:260ms" href="#reserve">
+            Commission your specification
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+
+        <div class="design-visuals">
+          <figure class="blueprint reveal" style="--delay:120ms">
+            <div class="blueprint-head">
+              <span>Blueprint no. 01</span>
+              <span>Aurelia · side elevation</span>
+            </div>
+
+            <svg class="blueprint-svg" viewBox="0 0 1000 460" role="img" aria-label="Technical side profile blueprint of the Aurelia V12">
+              <defs>
+                <linearGradient id="bpStroke" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#e8d7b1"/>
+                  <stop offset="0.55" stop-color="#c9a96a"/>
+                  <stop offset="1" stop-color="#7b6336"/>
+                </linearGradient>
+              </defs>
+
+              <!-- dimension line -->
+              <g stroke="#c9a96a" stroke-opacity=".4" stroke-width="1">
+                <path d="M70 74h860"/>
+                <path d="M70 64v20M930 64v20M140 68v12M860 68v12"/>
+              </g>
+              <text x="500" y="56" fill="#c9a96a" fill-opacity=".7" font-family="Manrope, sans-serif" font-size="14" letter-spacing="4" text-anchor="middle">4,597 MM</text>
+
+              <!-- car body -->
+              <g fill="none" stroke="url(#bpStroke)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M72 318 72 306c-3-20 12-34 44-42l96-16c30-5 50-13 72-28l54-36c30-20 66-28 104-28h46c42 0 74 8 104 26l50 30 74 20 40 14c30 10 46 24 48 42v10"/>
+                <path d="M72 318h62a86 86 0 0 1 172 0h316a86 86 0 0 1 172 0h86"/>
+                <!-- wheel arches -->
+                <path d="M150 324a85 85 0 0 1 170 0" opacity=".75"/>
+                <path d="M676 324a85 85 0 0 1 170 0" opacity=".75"/>
+                <!-- side glass -->
+                <path d="M356 214c26-26 58-38 96-40h84c38 0 68 10 92 30l18 16H356z"/>
+                <!-- door cut -->
+                <path d="M476 224v86" opacity=".6"/>
+                <path d="M520 220c30 0 56 6 78 18" opacity=".4"/>
+                <!-- front intake + lamp -->
+                <path d="M82 278c18-12 40-16 68-16" opacity=".85"/>
+                <path d="M108 258l46-6-4 14-42 4z" fill="#c9a96a" fill-opacity=".14"/>
+                <!-- rear lamp -->
+                <path d="M884 252l36 10-6 14-34-8z" fill="#c9a96a" fill-opacity=".14"/>
+                <!-- rear wing -->
+                <path d="M780 214l120-4-8 12-112 2z" opacity=".7"/>
+              </g>
+
+              <!-- wheels -->
+              <g fill="none" stroke="url(#bpStroke)" stroke-width="2">
+                <circle cx="235" cy="318" r="70"/>
+                <circle cx="235" cy="318" r="43"/>
+                <circle cx="761" cy="318" r="70"/>
+                <circle cx="761" cy="318" r="43"/>
+              </g>
+              <g stroke="#c9a96a" stroke-opacity=".45" stroke-width="1.4">
+                <path d="M235 248v140M165 318h140M186 269l98 98M284 269l-98 98"/>
+                <path d="M761 248v140M691 318h140M712 269l98 98M810 269l-98 98"/>
+              </g>
+
+              <!-- callouts -->
+              <g font-family="Manrope, sans-serif" font-size="12" letter-spacing="2.5" fill="#c9a96a" fill-opacity=".85">
+                <g stroke="#c9a96a" stroke-opacity=".45" stroke-width="1">
+                  <path d="M812 198l58-42h58"/>
+                  <path d="M235 390v30h90"/>
+                  <path d="M558 328v44h96"/>
+                </g>
+                <text x="872" y="152">ACTIVE AERO</text>
+                <text x="336" y="438">FORGED 21″</text>
+                <text x="666" y="390">CARBON MONOCOQUE</text>
+              </g>
+
+              <!-- crosshair marks -->
+              <g stroke="#c9a96a" stroke-opacity=".3" stroke-width="1">
+                <path d="M40 40h20M50 30v20M960 40h-20M950 30v20M40 420h20M50 430v-20M960 420h-20M950 430v-20"/>
+              </g>
+            </svg>
+
+            <div class="blueprint-foot">
+              <span>Veloce Centro Stile</span>
+              <span>Scale 1:18</span>
+              <span>Rev. 04</span>
+            </div>
+          </figure>
+
+          <div class="feature-list">
+            <article class="feature reveal" style="--delay:80ms">
+              <span class="feature-num">01</span>
+              <div>
+                <h3>Active aerodynamics</h3>
+                <p>A deployable rear wing and full underbody diffuser generate 380 kg of downforce at 250 km/h — then disappear into the deck at rest.</p>
+              </div>
+            </article>
+            <article class="feature reveal" style="--delay:160ms">
+              <span class="feature-num">02</span>
+              <div>
+                <h3>Carbon-fibre monocoque</h3>
+                <p>A 74 kg tub, hand-laid in Modena. Torsional rigidity distilled into the lightest possible structure.</p>
+              </div>
+            </article>
+            <article class="feature reveal" style="--delay:240ms">
+              <span class="feature-num">03</span>
+              <div>
+                <h3>Hand-finished cabin</h3>
+                <p>Semi-aniline leather, milled aluminium, and 118 hours of craftsmanship in every example.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CABIN ============ -->
+    <section class="section cabin" id="cabin">
+      <div class="shell cabin-shell">
+        <div class="cabin-visual reveal">
+          <div class="cabin-texture" aria-hidden="true"></div>
+          <svg class="cabin-stitch" viewBox="0 0 900 620" fill="none" aria-hidden="true" preserveAspectRatio="none">
+            <path d="M-20 540C160 470 210 370 330 360s190 80 320 40 210-150 290-130" stroke="#c9a96a" stroke-opacity=".5" stroke-width="2" stroke-dasharray="7 10"/>
+            <path d="M-20 600C180 540 260 450 400 440s200 90 330 45 170-110 230-90" stroke="#c9a96a" stroke-opacity=".22" stroke-width="2" stroke-dasharray="4 12"/>
+          </svg>
+          <div class="cabin-glow" aria-hidden="true"></div>
+          <span class="cabin-tag">Atelier Interno</span>
+          <blockquote>“Every surface<br>is a decision.”</blockquote>
+          <div class="cabin-caption">
+            <span>Fig. 03</span>
+            <span>Cabin study — semi-aniline leather</span>
+          </div>
+        </div>
+
+        <div class="cabin-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-line"></span>03 — Interior</p>
+          <h2 class="section-title reveal" style="--delay:80ms">A cabin cut<br><em>from one idea.</em></h2>
+          <p class="section-intro reveal" style="--delay:160ms">
+            Driver first. Everything else follows. The Aurelia's cockpit
+            wraps around a single, focused sightline — a mechanical
+            instrument binnacle, a machined aluminium spine, and hide
+            stitched by a single pair of hands.
+          </p>
+
+          <dl class="cabin-specs reveal" style="--delay:220ms">
+            <div><dt>Upholstery</dt><dd>Semi-aniline leather</dd></div>
+            <div><dt>Inlays</dt><dd>Milled aluminium</dd></div>
+            <div><dt>Audio</dt><dd>14-speaker bespoke system</dd></div>
+            <div><dt>Craft</dt><dd>118 hours per cabin</dd></div>
+          </dl>
+
+          <p class="cabin-signature reveal" style="--delay:280ms">
+            <em>“We removed everything that did not make the driver faster — or happier.”</em>
+            <span>— Elena Moretti, Head of Interior Design</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESERVE ============ -->
+    <section class="section reserve" id="reserve">
+      <div class="shell reserve-shell">
+        <div class="reserve-copy">
+          <p class="eyebrow reveal"><span class="eyebrow-line"></span>04 — Reserve</p>
+          <h2 class="section-title reveal" style="--delay:80ms">Reserve your<br><em>Aurelia.</em></h2>
+          <p class="section-intro reveal" style="--delay:160ms">
+            Production is limited to 99 examples worldwide, each built to
+            order in Modena. Submit your expression of interest and a
+            Veloce specialist will contact you to begin your specification.
+          </p>
+
+          <div class="reserve-price reveal" style="--delay:220ms">
+            <span>From</span>
+            <strong>€312,000</strong>
+            <span>excl. taxes &amp; personalisation</span>
+          </div>
+
+          <ul class="reserve-perks reveal" style="--delay:280ms">
+            <li>Private atelier visit in Modena</li>
+            <li>Bespoke paint &amp; hide matching</li>
+            <li>Deliveries from Q3 2027</li>
+          </ul>
+        </div>
+
+        <form class="reserve-form reveal" id="reserveForm" style="--delay:180ms" novalidate>
+          <div class="form-head">
+            <span>Expression of interest</span>
+            <span class="form-step">Step 01 / 01</span>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Full name</span>
+              <input type="text" name="name" placeholder="Your name" autocomplete="name" required />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Phone <i>optional</i></span>
+              <input type="tel" name="phone" placeholder="+39 000 000 0000" autocomplete="tel" />
+            </label>
+            <label class="field">
+              <span>Preferred exterior</span>
+              <select name="paint" id="formPaint">
+                <option>Rosso Corsa</option>
+                <option>Giallo Modena</option>
+                <option>Bianco Avus</option>
+                <option>Blu Tour de France</option>
+                <option>Nero Daytona</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field field-full">
+            <span>Message <i>optional</i></span>
+            <textarea name="message" rows="3" placeholder="Tell us about your dream specification…"></textarea>
+          </label>
+
+          <button class="btn btn-solid btn-full" type="submit">
+            <span>Submit request</span>
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 3l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+
+          <p class="form-note">Concept demonstration — no data is stored or transmitted.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Veloce home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 22" fill="none"><path d="M2 3l14 16L30 3" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="brand-word">VELOCE</span>
+          </a>
+          <p>Automobili d'eccezione.<br>Modena, Italia — since 1962.</p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <span>Models</span>
+            <a href="#top">Aurelia V12</a>
+            <a href="#top">Aurelia Spider</a>
+            <a href="#top">Heritage collection</a>
+          </div>
+          <div class="footer-col">
+            <span>Atelier</span>
+            <a href="#reserve">Configurator</a>
+            <a href="#design">Centro Stile</a>
+            <a href="#cabin">Tailor-made</a>
+          </div>
+          <div class="footer-col">
+            <span>Contact</span>
+            <a href="mailto:atelier@veloce.example">atelier@veloce.example</a>
+            <a href="tel:+390000000000">+39 000 000 0000</a>
+            <a href="#top">Book a private viewing</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-wordmark" aria-hidden="true">AURELIA</div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Veloce Automobili S.p.A. — Concept site.</span>
+        <span class="footer-credit">3D model: three.js sample assets · Built with three.js</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
